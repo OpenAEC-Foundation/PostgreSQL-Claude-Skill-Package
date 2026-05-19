@@ -5,14 +5,14 @@
 | Phase | Description | Status | Progress |
 |-------|------------|--------|----------|
 | Phase 1 | Raw Masterplan | ✅ Complete | 100% |
-| Phase 2 | Deep Research (Vooronderzoek) | ⏳ In Progress | 0% |
-| Phase 3 | Masterplan Refinement | ⏳ Pending | 0% |
-| Phase 4 | Topic-Specific Research | ⏳ Pending | 0% |
-| Phase 5 | Skill Creation | ⏳ Pending | 0% |
+| Phase 2 | Deep Research (Vooronderzoek) | ✅ Complete | 100% |
+| Phase 3 | Masterplan Refinement | ✅ Complete | 100% |
+| Phase 4 | Topic-Specific Research | ⏳ In Progress | 0% |
+| Phase 5 | Skill Creation (tmux-orchestration) | ⏳ Pending | 0% |
 | Phase 6 | Validation | ⏳ Out of scope (user: stop after Phase 5) | 0% |
 | Phase 7 | Publication | ⏳ Out of scope (user: no push) | 0% |
 
-**Overall Progress**: 15% (Phase 1 done, ~35 skills inventoried across 5 categories)
+**Overall Progress**: 35% (Phase 1-3 done : 38 skills, 13 batches, 12 refinement decisions)
 
 ## Next Steps
 
@@ -31,10 +31,10 @@
 |----------|-----------|---------|-----------|
 | core/ | 6 | 0 | 0 |
 | syntax/ | 8 | 0 | 0 |
-| impl/ | 13 | 0 | 0 |
-| errors/ | 5 | 0 | 0 |
+| impl/ | 15 | 0 | 0 |
+| errors/ | 6 | 0 | 0 |
 | agents/ | 3 | 0 | 0 |
-| **Total** | **35** | **0** | **0** |
+| **Total** | **38** | **0** | **0** |
 
 ## Changelog
 
@@ -48,3 +48,21 @@
 - Locked source plan (PostgreSQL 15/16/17 docs, PostGIS, pgvector, Supabase RLS, pg_cron, pg_partman)
 - Scope: schema design, indexing, JSON/JSONB, window/CTE/LATERAL, PostGIS, RLS, pgvector, replication, partitioning, EXPLAIN, vacuum/bloat, zero-downtime migrations, backup, security
 - Out-of-scope: TimescaleDB, Citus, pgRouting (defer to v1.1+)
+
+### Phase 2 — Deep Research Complete (2026-05-19)
+- 10k-word `docs/research/vooronderzoek-postgresql.md` covering 22 sections (architecture, SQL, JSONB, indexing, query features, EXPLAIN, VACUUM, partitioning, replication, PostGIS, pgvector, RLS, security, configuration, bulk loading, zero-downtime migrations, backup, extensions, anti-patterns, version matrix, newly-discovered sub-topics, masterplan implications)
+- 20 real-world anti-patterns documented with SQLSTATE + fix-pattern
+- SOURCES.md populated : 51 verified URLs (postgresql.org/docs/{15,16,17}, postgis.net, pgvector, supabase, pg_cron, pg_partman, wiki) all Last-Verified=2026-05-19
+- 11 Newly Discovered Sub-Topics tagged PROPOSE-ADD / PROPOSE-DEFER / PROPOSE-IGNORE
+- 10 concrete masterplan implications surfaced for Phase 3
+
+### Phase 3 — Masterplan Refinement Complete (2026-05-19)
+- Recorded 12 refinement decisions (D-008 through D-019 in DECISIONS.md)
+- ADD 4 skills (full-text-search, listen-notify, advisory-locks, statement-timeouts)
+- MERGE explain-analyze + query-forensics → query-performance-toolkit
+- SPLIT postgis-fundamentals → geometry-2d + 3d-raster
+- DROP types-domains as standalone (absorbed into core-architecture)
+- Final count : 38 skills (core 6, syntax 8, impl 15, errors 6, agents 3)
+- 13 batches × 3 workers (B1-B13) with file-scope-isolation
+- Per-skill scope bullets + research references defined for all 38 skills
+- User-checkpoint : akkoord 2026-05-19
