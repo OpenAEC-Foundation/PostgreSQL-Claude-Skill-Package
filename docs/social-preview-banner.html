@@ -10,7 +10,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    background: {{BG_COLOR}};
+    background: #1A1A2E;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -20,7 +20,7 @@
   .banner {
     width: 1280px;
     height: 640px;
-    background: {{BG_COLOR}};
+    background: #1A1A2E;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -33,7 +33,7 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, {{BRAND_PRIMARY}} 0%, {{BRAND_SECONDARY}} 50%, {{BRAND_ACCENT}} 100%);
+    background: linear-gradient(90deg, #5B9BD5 0%, #336791 50%, #34D399 100%);
   }
 
   /* Subtle blueprint grid */
@@ -73,7 +73,7 @@
     font-family: 'Space Grotesk', system-ui, sans-serif;
     font-size: 26px;
     font-weight: 700;
-    color: {{BRAND_PRIMARY}};
+    color: #5B9BD5;
     letter-spacing: 4px;
     text-transform: uppercase;
     margin-bottom: 22px;
@@ -106,9 +106,9 @@
     border: 2px solid;
   }
 
-  .badge-1 { border-color: {{BRAND_PRIMARY}};   color: {{BRAND_PRIMARY}}; }
-  .badge-2 { border-color: {{BRAND_SECONDARY}}; color: {{BRAND_SECONDARY}}; }
-  .badge-3 { border-color: {{BRAND_ACCENT}};    color: {{BRAND_ACCENT}}; }
+  .badge-1 { border-color: #5B9BD5;   color: #5B9BD5; }
+  .badge-2 { border-color: #336791; color: #336791; }
+  .badge-3 { border-color: #34D399;    color: #34D399; }
 
   .versions {
     font-family: 'JetBrains Mono', monospace;
@@ -181,16 +181,16 @@
   }
 
   .comment  { color: #A1A1AA; }
-  .keyword  { color: {{BRAND_PRIMARY}}; }
-  .function { color: {{BRAND_SECONDARY}}; }
+  .keyword  { color: #5B9BD5; }
+  .function { color: #336791; }
   .string   { color: #34D399; }
-  .operator { color: {{BRAND_ACCENT}}; }
+  .operator { color: #34D399; }
   .type     { color: #3178C6; }
   .cursor {
     display: inline-block;
     width: 8px;
     height: 17px;
-    background: {{BRAND_PRIMARY}};
+    background: #5B9BD5;
     vertical-align: text-bottom;
   }
 
@@ -211,7 +211,7 @@
   }
 
   .foundation-name .open { color: #FAFAF9; }
-  .foundation-name .aec  { color: {{BRAND_PRIMARY}}; }
+  .foundation-name .aec  { color: #5B9BD5; }
 
   .foundation-sub {
     font-family: 'Inter', system-ui, sans-serif;
@@ -228,18 +228,18 @@
 
     <!-- Left: text content -->
     <div class="left">
-      <div class="number">0</div>
+      <div class="number">38</div>
       <div class="title">Deterministic Skills</div>
-      <div class="subtitle">for {{TECH_TAGLINE}}</div>
+      <div class="subtitle">for PostgreSQL 15, 16 & 17</div>
 
       <div class="badges">
-        <div class="badge badge-1">{{BADGE_1}}</div>
-        <div class="badge badge-2">{{BADGE_2}}</div>
-        <div class="badge badge-3">{{BADGE_3}}</div>
+        <div class="badge badge-1">PostgreSQL 15-17</div>
+        <div class="badge badge-2">PostGIS + pgvector</div>
+        <div class="badge badge-3">5 Categories</div>
       </div>
 
       <div class="versions">
-        {{VERSION_LINE}}
+        MVCC <span class="sep">│</span> Indexing <span class="sep">│</span> PostGIS <span class="sep">│</span> pgvector <span class="sep">│</span> RLS <span class="sep">│</span> Replication
       </div>
     </div>
 
@@ -250,10 +250,15 @@
           <div class="dot dot-red"></div>
           <div class="dot dot-yellow"></div>
           <div class="dot dot-green"></div>
-          <span class="code-filename">{{CODE_FILENAME}}</span>
+          <span class="code-filename">query.sql</span>
         </div>
         <div class="code-body">
-          {{CODE_BODY}}
+          <span class="comment">-- Index-using spatial + similarity search</span><br>
+          <span class="keyword">SELECT</span> id, name<br>
+          <span class="keyword">FROM</span> places<br>
+          <span class="keyword">WHERE</span> <span class="function">ST_DWithin</span>(geom, <span class="operator">:</span>point, <span class="string">1000</span>)<br>
+          <span class="keyword">ORDER BY</span> embedding <span class="operator">&lt;=&gt;</span> <span class="operator">:</span>query<br>
+          <span class="keyword">LIMIT</span> <span class="string">10</span><span class="operator">;</span><br>
           <span class="cursor"></span>
         </div>
       </div>
@@ -271,17 +276,17 @@
 <!--
 TEMPLATE VARIABLES:
 ==================
-{{BG_COLOR}}         — Background color (e.g., #1A1A2E, #2A2A32)
-{{BRAND_PRIMARY}}    — Primary brand color (e.g., #61DAFB for React, #FFC131 for Tauri)
-{{BRAND_SECONDARY}}  — Secondary color (e.g., #3178C6 for TypeScript)
-{{BRAND_ACCENT}}     — Accent color (e.g., #A855F7 for purple)
+#1A1A2E         — Background color (e.g., #1A1A2E, #2A2A32)
+#5B9BD5    — Primary brand color (e.g., #61DAFB for React, #FFC131 for Tauri)
+#336791  — Secondary color (e.g., #3178C6 for TypeScript)
+#34D399     — Accent color (e.g., #A855F7 for purple)
 0      — Number of skills (e.g., 24, 27)
-{{TECH_TAGLINE}}     — Short tagline (e.g., "expert-level React 18 & 19 development")
-{{BADGE_1}}          — First badge text (e.g., "React 18 + 19")
-{{BADGE_2}}          — Second badge text (e.g., "TypeScript")
-{{BADGE_3}}          — Third badge text (e.g., "18 Hooks")
+PostgreSQL 15, 16 & 17     — Short tagline (e.g., "expert-level React 18 & 19 development")
+PostgreSQL 15-17          — First badge text (e.g., "React 18 + 19")
+PostGIS + pgvector          — Second badge text (e.g., "TypeScript")
+5 Categories          — Third badge text (e.g., "18 Hooks")
 {{VERSION_LINE}}     — Version info with HTML separators using <span class="sep">│</span>
-{{CODE_FILENAME}}    — Filename in code window titlebar (e.g., "App.tsx", "lib.rs")
+query.sql    — Filename in code window titlebar (e.g., "App.tsx", "lib.rs")
 {{CODE_BODY}}        — HTML-formatted code snippet using span classes: .comment, .keyword, .function, .string, .operator, .type
 
 BRAND COLOR REFERENCE:

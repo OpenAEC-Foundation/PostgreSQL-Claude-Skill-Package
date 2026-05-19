@@ -1,16 +1,16 @@
 # PostgreSQL : Claude Skill Package
 
 <p align="center">
-  <img src="docs/social-preview.png" alt="0 Deterministic Skills for PostgreSQL" width="100%">
+  <img src="docs/social-preview.png" alt="38 Deterministic Skills for PostgreSQL" width="100%">
 </p>
 
 ![Claude Code Ready](https://img.shields.io/badge/Claude_Code-Ready-blue?style=flat-square)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15,16,17-0A66C2?style=flat-square)
-![Skills](https://img.shields.io/badge/Skills-0-green?style=flat-square)
+![Skills](https://img.shields.io/badge/Skills-38-green?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 ![Agent Skills](https://img.shields.io/badge/agent--skills-compatible-purple?style=flat-square)
 
-**0 deterministic Claude AI skills for PostgreSQL. Deterministic Claude skills for PostgreSQL : schema design, indexing, MVCC, replication, JSON/JSONB, PostGIS, partitioning. Companion to Symitech and Supabase**
+**38 deterministic Claude AI skills for PostgreSQL 15, 16, and 17 : schema design, indexing, MVCC, replication, JSON/JSONB, PostGIS, pgvector, RLS, partitioning, query performance, zero-downtime migrations, and more.**
 
 Built on the [Agent Skills](https://agentskills.org) open standard. Discoverable via npm-agentskills manifest and OpenAI Codex skill discovery.
 
@@ -18,28 +18,39 @@ Built on the [Agent Skills](https://agentskills.org) open standard. Discoverable
 
 Without skills, Claude lacks deterministic guidance for PostgreSQL patterns:
 
-```{{LANGUAGE}}
-// Wrong : {{WRONG_PATTERN_DESCRIPTION}}
-{{WRONG_CODE_EXAMPLE}}
+```sql
+-- Wrong : ST_Distance in WHERE cannot use the GiST spatial index, forces a seqscan
+SELECT * FROM places
+WHERE ST_Distance(geom, :point) < 1000;
+
+-- Wrong : ON CONFLICT without a matching unique index raises 23505 under concurrency
+INSERT INTO users (email) VALUES (:email) ON CONFLICT (email) DO NOTHING;
 ```
 
 With this skill package, Claude produces correct patterns:
 
-```{{LANGUAGE}}
-// Correct : {{CORRECT_PATTERN_DESCRIPTION}}
-{{CORRECT_CODE_EXAMPLE}}
+```sql
+-- Correct : ST_DWithin uses the GiST index
+SELECT * FROM places
+WHERE ST_DWithin(geom, :point, 1000);
+
+-- Correct : MERGE-RETURNING for multi-action sync (v17+), or ON CONFLICT with a real unique index
+CREATE UNIQUE INDEX IF NOT EXISTS users_email_key ON users (email);
+INSERT INTO users (email) VALUES (:email)
+ON CONFLICT (email) DO UPDATE SET last_seen = now()
+RETURNING id;
 ```
 
 ## What's Inside
 
 | Category | Count | Purpose |
 |----------|:-----:|---------|
-| **core/** | 0 | Architecture, cross-cutting concerns |
-| **syntax/** | 0 | API syntax, code patterns, signatures |
-| **impl/** | 0 | Step-by-step development workflows |
-| **errors/** | 0 | Error handling, debugging, anti-patterns |
-| **agents/** | 0 | Validation, code generation, orchestration |
-| **Total** | **0** | |
+| **core/** | 6 | Architecture, MVCC, security, RLS, schema design, version matrix |
+| **syntax/** | 8 | SQL surface, UPSERT/MERGE, JSONB, windows, CTEs, LATERAL, arrays, FTS |
+| **impl/** | 15 | Indexing, PostGIS, pgvector, partitioning, replication, vacuum, performance, migrations, backup |
+| **errors/** | 6 | Deadlocks, serialization, constraints, auth, replication lag, timeouts |
+| **agents/** | 3 | Query reviewer, migration reviewer, schema reviewer |
+| **Total** | **38** | |
 
 See [INDEX.md](INDEX.md) for the complete skill catalog with descriptions and dependency graph.
 
