@@ -17,7 +17,7 @@ metadata:
 ## Quick Reference :
 
 PostgreSQL has three usable isolation levels. `READ UNCOMMITTED` is accepted by
-the parser but behaves exactly like `READ COMMITTED` — there is no dirty-read
+the parser but behaves exactly like `READ COMMITTED`. There is no dirty-read
 mode.
 
 | Level | Snapshot scope | Prevents | Still allows |
@@ -43,7 +43,7 @@ in its fresh snapshot, so it usually succeeds.
 
 `SERIALIZABLE` uses Serializable Snapshot Isolation (SSI) : it tracks predicate
 locks (`SIReadLock` rows in `pg_locks`) to detect dangerous read/write
-dependency cycles. SSI locks NEVER block and NEVER cause deadlocks — they only
+dependency cycles. SSI locks NEVER block and NEVER cause deadlocks. They only
 trigger a 40001 abort. SSI can produce false positives : it may abort a
 transaction even when no real anomaly would have occurred. The price of
 `SERIALIZABLE` is retry overhead, not lock waits.
@@ -60,7 +60,7 @@ ALWAYS use this skill when :
 
 NEVER use this skill for :
 - `40P01 deadlock_detected` lock cycles (use postgres-errors-deadlocks)
-- `23xxx` constraint violations (use postgres-errors-constraint-violations) —
+- `23xxx` constraint violations (use postgres-errors-constraint-violations) :
   those are NEVER retryable
 - Plain row-lock waits with no abort (a slow transaction, not a serialization
   failure)
@@ -73,7 +73,7 @@ NEVER use this skill for :
 What does this transaction need?
 ├── Single-statement, or each statement independent, races handled
 │   explicitly with SELECT FOR UPDATE / ON CONFLICT / atomic UPDATE
-│      -> READ COMMITTED   (default — keep it, ~99% of transactions)
+│      -> READ COMMITTED   (default, keep it, ~99% of transactions)
 │
 ├── Multiple SELECTs that must all see ONE consistent snapshot
 │   (financial report, export, pg_dump-style consistency)
@@ -87,7 +87,7 @@ What does this transaction need?
           MANDATORY: wrap every SERIALIZABLE txn in a retry loop
 ```
 
-### I got a 40001 — what now :
+### I got a 40001, what now :
 
 ```
 SQLSTATE of the error?
@@ -99,7 +99,7 @@ SQLSTATE of the error?
 │   │
 │   └── message "... due to read/write dependencies among transactions"
 │          -> SSI detected a dangerous cycle under SERIALIZABLE.
-│             RETRY WHOLE TRANSACTION. (May be a false positive — still retry.)
+│             RETRY WHOLE TRANSACTION. (May be a false positive, still retry.)
 │
 ├── 40P01 deadlock_detected      -> retryable, see postgres-errors-deadlocks
 └── 23505 / 23503 / 23xxx        -> NOT retryable. Constraint violation.
@@ -110,7 +110,7 @@ SQLSTATE of the error?
 
 ```
 Retry the WHOLE transaction, from BEGIN.
-├── NEVER retry only the failed statement — the snapshot is already poisoned,
+├── NEVER retry only the failed statement. The snapshot is already poisoned,
 │   the rest of the transaction was rolled back too.
 ├── Re-run every read AND every write inside the transaction body.
 └── Cap retries (e.g. 5 attempts) with exponential backoff + jitter, then
@@ -138,7 +138,7 @@ loop:
         rollback
         attempt += 1
         if attempt >= MAX_RETRIES:   # e.g. 5
-            raise                    # real contention — surface it
+            raise                    # real contention, surface it
         sleep(backoff(attempt) + jitter)
         continue                     # retry the WHOLE transaction
     except any other SQLSTATE:
@@ -157,10 +157,10 @@ implementation.
 ALWAYS : set the level as part of `BEGIN`, or with `SET TRANSACTION` before the
 first query.
 NEVER : issue `SET TRANSACTION` after a `SELECT`/`INSERT`/`UPDATE` has already
-run in the transaction — it is too late and has no effect on that statement.
+run in the transaction. It is too late and has no effect on that statement.
 
 ```sql
--- Option A : per-transaction, on BEGIN (preferred — explicit, local)
+-- Option A : per-transaction, on BEGIN (preferred: explicit, local)
 BEGIN ISOLATION LEVEL SERIALIZABLE;
   -- ... statements ...
 COMMIT;
@@ -185,7 +185,7 @@ decision next to the code that depends on it.
 ### Pattern 3 : SERIALIZABLE for write skew
 
 ALWAYS : use `SERIALIZABLE` when correctness depends on an invariant spanning
-rows the transaction does not all lock — `REPEATABLE READ` does NOT catch this.
+rows the transaction does not all lock. `REPEATABLE READ` does NOT catch this.
 
 ```sql
 -- Two on-call doctors; rule: at least one must stay on shift.
@@ -223,7 +223,7 @@ COMMIT;
 WHY : `DEFERRABLE` has effect ONLY when the transaction is both `SERIALIZABLE`
 and `READ ONLY`. It waits at startup for a snapshot guaranteed free of
 serialization anomalies, then takes no predicate locks. A multi-hour report
-that would otherwise be a frequent 40001 victim becomes abort-proof — at the
+that would otherwise be a frequent 40001 victim becomes abort-proof, at the
 cost of a startup wait.
 
 ## Anti-Patterns :

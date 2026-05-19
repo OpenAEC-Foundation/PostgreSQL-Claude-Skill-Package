@@ -4,7 +4,7 @@ Working, version-annotated code. Verified against PostgreSQL 17
 (transaction-iso.html, sql-set-transaction.html). Behavior is identical on
 v15, v16, and v17.
 
-## Example 1 : whole-transaction retry loop (Python / psycopg 3) — v15+
+## Example 1 : whole-transaction retry loop (Python / psycopg 3, v15+)
 
 The retry loop owns `BEGIN` and `COMMIT`. The transaction body is a callback so
 it can be re-run verbatim on a 40001 / 40P01 abort.
@@ -54,13 +54,13 @@ Key points :
 - The loop catches ONLY `SerializationFailure` (40001) and `DeadlockDetected`
   (40P01). Constraint errors fall through and are never retried.
 - `conn.transaction()` issues `BEGIN`/`COMMIT`/`ROLLBACK`. The whole body runs
-  again on retry — every read AND every write.
+  again on retry : every read AND every write.
 - Exponential backoff plus jitter stops two retrying transactions from
   re-colliding in lockstep.
 - After `MAX_RETRIES` the error propagates : sustained 40001 means a genuine
   contention hotspot to fix, not to retry harder.
 
-## Example 2 : the same retry loop in plain SQL terms — v15+
+## Example 2 : the same retry loop in plain SQL terms (v15+)
 
 What the application loop does, one iteration, expressed as SQL :
 
@@ -79,7 +79,7 @@ There is no SQL-only retry construct. The loop MUST live in application code or
 a driver wrapper. A server-side `PL/pgSQL` block cannot retry its own
 transaction because a 40001 aborts the surrounding transaction entirely.
 
-## Example 3 : write skew demo — REPEATABLE READ fails, SERIALIZABLE catches it — v15+
+## Example 3 : write skew demo, REPEATABLE READ fails, SERIALIZABLE catches it (v15+)
 
 Invariant : the two rows `('x')` and `('y')` must always sum to at least 1
 "active" flag. Two concurrent transactions each turn off the flag they did not
@@ -119,7 +119,7 @@ flags active. `REPEATABLE READ` only conflicts on rows actually modified, and A
 and B modified different rows. Only `SERIALIZABLE` predicate-locks the range the
 `SELECT count(*)` examined and detects the cycle.
 
-## Example 4 : consistent multi-statement report — REPEATABLE READ — v15+
+## Example 4 : consistent multi-statement report, REPEATABLE READ (v15+)
 
 A report whose totals must all reflect ONE snapshot, even while writers commit.
 
@@ -135,7 +135,7 @@ COMMIT;
 `REPEATABLE READ` is enough here : a read-only transaction never raises 40001,
 and the txn-wide snapshot guarantees the three queries agree.
 
-## Example 5 : long report that must never abort — SERIALIZABLE READ ONLY DEFERRABLE — v15+
+## Example 5 : long report that must never abort, SERIALIZABLE READ ONLY DEFERRABLE (v15+)
 
 For a multi-hour aggregation that must be fully serializable yet cannot tolerate
 a 40001 abort hours in :
@@ -153,7 +153,7 @@ COMMIT;
 `DEFERRABLE` only takes effect because the transaction is BOTH `SERIALIZABLE`
 AND `READ ONLY`. It trades a startup wait for guaranteed completion.
 
-## Example 6 : inspect SSI predicate locks — v15+
+## Example 6 : inspect SSI predicate locks (v15+)
 
 ```sql
 -- which transactions currently hold predicate (SIRead) locks
@@ -165,5 +165,5 @@ ORDER BY a.pid;
 ```
 
 A relation-wide `SIReadLock` (no page/tuple detail) signals a sequential scan
-took a coarse predicate lock — a common source of false-positive 40001 aborts.
+took a coarse predicate lock, a common source of false-positive 40001 aborts.
 Add an index so the scan, and its predicate lock, become selective.

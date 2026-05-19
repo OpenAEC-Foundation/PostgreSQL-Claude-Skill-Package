@@ -7,7 +7,7 @@ serialization failures. Verified against PostgreSQL 17 documentation
 ## Isolation levels :
 
 PostgreSQL implements three distinct levels. `READ UNCOMMITTED` is parsed but
-silently mapped to `READ COMMITTED` — there is no dirty-read behavior in any
+silently mapped to `READ COMMITTED`. There is no dirty-read behavior in any
 version. All four behaviors below are identical across v15, v16, and v17.
 
 | Level | Snapshot taken | Dirty read | Nonrepeatable read | Phantom read | Serialization anomaly (write skew) |
@@ -28,14 +28,14 @@ version. All four behaviors below are identical across v15, v16, and v17.
 
 | SQLSTATE | Condition name | Retryable | Meaning |
 |----------|----------------|-----------|---------|
-| `40001` | `serialization_failure` | YES — retry whole transaction | snapshot conflict under REPEATABLE READ / SERIALIZABLE |
-| `40P01` | `deadlock_detected` | YES — retry whole transaction | lock cycle (see postgres-errors-deadlocks) |
+| `40001` | `serialization_failure` | YES, retry whole transaction | snapshot conflict under REPEATABLE READ / SERIALIZABLE |
+| `40P01` | `deadlock_detected` | YES, retry whole transaction | lock cycle (see postgres-errors-deadlocks) |
 | `40000` | `transaction_rollback` | class code | parent class of the `40xxx` rollback family |
 | `40002` | `transaction_integrity_constraint_violation` | depends | deferred constraint failed at commit |
 | `40003` | `statement_completion_unknown` | no | outcome of statement not known |
 | `23xxx` | constraint violations | NO | data is wrong; fix it, do not retry |
 
-Both 40001 messages share the SAME SQLSTATE — branch on SQLSTATE, not on
+Both 40001 messages share the SAME SQLSTATE. Branch on SQLSTATE, not on
 message text :
 
 ```
@@ -49,7 +49,7 @@ modified after this transaction's snapshot was taken.
 ERROR:  could not serialize access due to read/write dependencies among transactions
 ```
 SSI detected a dangerous read/write dependency cycle under `SERIALIZABLE`. May
-be a false positive — retry regardless.
+be a false positive. Retry regardless.
 
 ## SET TRANSACTION grammar :
 
@@ -78,7 +78,7 @@ Timing rule : `SET TRANSACTION` must be issued before the first `SELECT`,
 Issued later it raises no error but has no effect on the already-fixed snapshot.
 Issued with no open transaction it emits a warning and does nothing.
 
-## Setting the level — four scopes :
+## Setting the level : four scopes
 
 | Scope | Statement | Effect |
 |-------|-----------|--------|

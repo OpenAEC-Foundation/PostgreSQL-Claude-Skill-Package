@@ -35,7 +35,7 @@ Each entry : cause, symptom, SQLSTATE, fix. Verified against PostgreSQL 17
   which transactions become victims.
 - **SQLSTATE** : `40001`.
 - **Fix** : `SERIALIZABLE` REQUIRES a generalized retry mechanism. Never enable
-  it — per-transaction or as a default — without wrapping every transaction in
+  it, per-transaction or as a default, without wrapping every transaction in
   the Pattern 1 loop. Branch on SQLSTATE `40001`, not on message text.
 
 ## 4. Assuming REPEATABLE READ prevents write skew
@@ -44,8 +44,8 @@ Each entry : cause, symptom, SQLSTATE, fix. Verified against PostgreSQL 17
   snapshot prevents all anomalies, then writes check-then-act logic across rows.
 - **Symptom** : invariant silently violated under concurrency (two doctors both
   go off-call, an account overdrawn by parallel withdrawals, a room
-  double-booked). No error is raised — both transactions commit.
-- **SQLSTATE** : none at failure time — that is the danger. The bug surfaces as
+  double-booked). No error is raised, both transactions commit.
+- **SQLSTATE** : none at failure time. That is the danger. The bug surfaces as
   corrupt data later.
 - **Fix** : `REPEATABLE READ` prevents dirty, nonrepeatable, and phantom reads
   but ALLOWS serialization anomalies (write skew). Only `SERIALIZABLE` prevents
@@ -55,7 +55,7 @@ Each entry : cause, symptom, SQLSTATE, fix. Verified against PostgreSQL 17
 
 ## 5. Unbounded retry loop
 
-- **Cause** : retry loop has no attempt cap — it retries 40001 forever.
+- **Cause** : retry loop has no attempt cap, it retries 40001 forever.
 - **Symptom** : a contended transaction spins indefinitely, burning CPU and
   connections; a genuine hotspot is masked instead of fixed; latency spikes
   with no error logged.
@@ -71,7 +71,7 @@ Each entry : cause, symptom, SQLSTATE, fix. Verified against PostgreSQL 17
   `SELECT` has already run in the transaction.
 - **Symptom** : no error, but the transaction silently runs at the OLD level
   (usually `READ COMMITTED`); expected serialization protection never applies.
-- **SQLSTATE** : none — silent. A standalone `SET TRANSACTION` with no open
+- **SQLSTATE** : none, silent. A standalone `SET TRANSACTION` with no open
   transaction emits a warning only.
 - **Fix** : set the level on `BEGIN` (`BEGIN ISOLATION LEVEL SERIALIZABLE`), or
   make `SET TRANSACTION` the very first command after `BEGIN`. The level is
@@ -95,7 +95,7 @@ Each entry : cause, symptom, SQLSTATE, fix. Verified against PostgreSQL 17
   transaction is switched to `SERIALIZABLE`.
 - **Symptom** : extra lock contention and lock waits on top of SSI's own
   protection; throughput drops with no correctness benefit.
-- **SQLSTATE** : none — a performance regression, not an error.
+- **SQLSTATE** : none, a performance regression, not an error.
 - **Fix** : under `SERIALIZABLE`, SSI already detects the read/write conflicts
   those explicit locks were defending. Remove the unnecessary `FOR UPDATE` /
   `FOR SHARE` clauses. Keep explicit row locks only where the transaction runs
@@ -109,5 +109,5 @@ Each entry : cause, symptom, SQLSTATE, fix. Verified against PostgreSQL 17
   out as fatal errors while concurrent-update aborts are handled.
 - **SQLSTATE** : `40001` (both messages share it).
 - **Fix** : both 40001 messages carry SQLSTATE `40001`. Always branch on the
-  SQLSTATE code, never on human-readable message text — messages are
+  SQLSTATE code, never on human-readable message text. Messages are
   locale- and version-sensitive, the code is stable.
