@@ -1,0 +1,7 @@
+# OpenAI Codex skill discovery
+# https://platform.openai.com/docs/codex/skills
+name: postgresql-claude-skill-package
+description: >
+  0 deterministic Claude AI skills for PostgreSQL 15,16,17.
+  Deterministic Claude skills for PostgreSQL : schema design, indexing, MVCC, replication, JSON/JSONB, PostGIS, partitioning. Companion to Symitech and Supabase
+skills_directory: ./skills/source
