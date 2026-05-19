@@ -1,7 +1,7 @@
 {
   "name": "@openaec/postgresql-claude-skill-package",
   "version": "1.0.0",
-  "description": "0 deterministic Claude AI skills for PostgreSQL 15,16,17",
+  "description": "38 deterministic Claude AI skills for PostgreSQL 15,16,17",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -14,10 +14,165 @@
     "claude-skills",
     "claude-code",
     "postgresql",
-    "sql","python","bash",
+    "sql",
+    "python",
+    "bash",
     "openaec"
   ],
   "agents": {
-    "skills": []
+    "skills": [
+      {
+        "name": "postgres-agents-migration-reviewer",
+        "path": "./skills/source/postgres-agents/postgres-agents-migration-reviewer"
+      },
+      {
+        "name": "postgres-agents-query-reviewer",
+        "path": "./skills/source/postgres-agents/postgres-agents-query-reviewer"
+      },
+      {
+        "name": "postgres-agents-schema-reviewer",
+        "path": "./skills/source/postgres-agents/postgres-agents-schema-reviewer"
+      },
+      {
+        "name": "postgres-core-api-surface",
+        "path": "./skills/source/postgres-core/postgres-core-api-surface"
+      },
+      {
+        "name": "postgres-core-architecture",
+        "path": "./skills/source/postgres-core/postgres-core-architecture"
+      },
+      {
+        "name": "postgres-core-rls-policies",
+        "path": "./skills/source/postgres-core/postgres-core-rls-policies"
+      },
+      {
+        "name": "postgres-core-schema-design",
+        "path": "./skills/source/postgres-core/postgres-core-schema-design"
+      },
+      {
+        "name": "postgres-core-security-model",
+        "path": "./skills/source/postgres-core/postgres-core-security-model"
+      },
+      {
+        "name": "postgres-core-version-matrix",
+        "path": "./skills/source/postgres-core/postgres-core-version-matrix"
+      },
+      {
+        "name": "postgres-errors-connection-auth",
+        "path": "./skills/source/postgres-errors/postgres-errors-connection-auth"
+      },
+      {
+        "name": "postgres-errors-constraint-violations",
+        "path": "./skills/source/postgres-errors/postgres-errors-constraint-violations"
+      },
+      {
+        "name": "postgres-errors-deadlocks",
+        "path": "./skills/source/postgres-errors/postgres-errors-deadlocks"
+      },
+      {
+        "name": "postgres-errors-replication-lag",
+        "path": "./skills/source/postgres-errors/postgres-errors-replication-lag"
+      },
+      {
+        "name": "postgres-errors-serialization",
+        "path": "./skills/source/postgres-errors/postgres-errors-serialization"
+      },
+      {
+        "name": "postgres-errors-statement-timeouts",
+        "path": "./skills/source/postgres-errors/postgres-errors-statement-timeouts"
+      },
+      {
+        "name": "postgres-impl-advisory-locks",
+        "path": "./skills/source/postgres-impl/postgres-impl-advisory-locks"
+      },
+      {
+        "name": "postgres-impl-backup-restore",
+        "path": "./skills/source/postgres-impl/postgres-impl-backup-restore"
+      },
+      {
+        "name": "postgres-impl-bulk-loading",
+        "path": "./skills/source/postgres-impl/postgres-impl-bulk-loading"
+      },
+      {
+        "name": "postgres-impl-indexing-strategy",
+        "path": "./skills/source/postgres-impl/postgres-impl-indexing-strategy"
+      },
+      {
+        "name": "postgres-impl-listen-notify",
+        "path": "./skills/source/postgres-impl/postgres-impl-listen-notify"
+      },
+      {
+        "name": "postgres-impl-logical-replication",
+        "path": "./skills/source/postgres-impl/postgres-impl-logical-replication"
+      },
+      {
+        "name": "postgres-impl-partitioning",
+        "path": "./skills/source/postgres-impl/postgres-impl-partitioning"
+      },
+      {
+        "name": "postgres-impl-pgvector-similarity",
+        "path": "./skills/source/postgres-impl/postgres-impl-pgvector-similarity"
+      },
+      {
+        "name": "postgres-impl-postgis-3d-raster",
+        "path": "./skills/source/postgres-impl/postgres-impl-postgis-3d-raster"
+      },
+      {
+        "name": "postgres-impl-postgis-geometry-2d",
+        "path": "./skills/source/postgres-impl/postgres-impl-postgis-geometry-2d"
+      },
+      {
+        "name": "postgres-impl-query-performance-toolkit",
+        "path": "./skills/source/postgres-impl/postgres-impl-query-performance-toolkit"
+      },
+      {
+        "name": "postgres-impl-schema-archaeology",
+        "path": "./skills/source/postgres-impl/postgres-impl-schema-archaeology"
+      },
+      {
+        "name": "postgres-impl-streaming-replication",
+        "path": "./skills/source/postgres-impl/postgres-impl-streaming-replication"
+      },
+      {
+        "name": "postgres-impl-vacuum-bloat",
+        "path": "./skills/source/postgres-impl/postgres-impl-vacuum-bloat"
+      },
+      {
+        "name": "postgres-impl-zero-downtime-migrations",
+        "path": "./skills/source/postgres-impl/postgres-impl-zero-downtime-migrations"
+      },
+      {
+        "name": "postgres-syntax-arrays-ranges",
+        "path": "./skills/source/postgres-syntax/postgres-syntax-arrays-ranges"
+      },
+      {
+        "name": "postgres-syntax-cte-recursive",
+        "path": "./skills/source/postgres-syntax/postgres-syntax-cte-recursive"
+      },
+      {
+        "name": "postgres-syntax-dml-ddl",
+        "path": "./skills/source/postgres-syntax/postgres-syntax-dml-ddl"
+      },
+      {
+        "name": "postgres-syntax-full-text-search",
+        "path": "./skills/source/postgres-syntax/postgres-syntax-full-text-search"
+      },
+      {
+        "name": "postgres-syntax-jsonb",
+        "path": "./skills/source/postgres-syntax/postgres-syntax-jsonb"
+      },
+      {
+        "name": "postgres-syntax-lateral-joins",
+        "path": "./skills/source/postgres-syntax/postgres-syntax-lateral-joins"
+      },
+      {
+        "name": "postgres-syntax-upsert-merge",
+        "path": "./skills/source/postgres-syntax/postgres-syntax-upsert-merge"
+      },
+      {
+        "name": "postgres-syntax-window-functions",
+        "path": "./skills/source/postgres-syntax/postgres-syntax-window-functions"
+      }
+    ]
   }
 }
