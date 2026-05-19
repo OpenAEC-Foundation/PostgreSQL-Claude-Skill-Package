@@ -29,12 +29,14 @@
 
 | Category | Estimated | Created | Validated |
 |----------|-----------|---------|-----------|
-| core/ | 6 | 0 | 0 |
-| syntax/ | 8 | 0 | 0 |
+| core/ | 6 | 6 | 6 |
+| syntax/ | 8 | 6 (B5: 2 remain) | 6 |
 | impl/ | 15 | 0 | 0 |
 | errors/ | 6 | 0 | 0 |
 | agents/ | 3 | 0 | 0 |
-| **Total** | **38** | **0** | **0** |
+| **Total** | **38** | **12** | **12** |
+
+**Batch progress**: B1-B4 done (12 skills). B5-B13 pending (26 skills). Paused 2026-05-19 23:29 — Claude Max session quota near limit (resets 01:00 Europe/Amsterdam). Auto-resume scheduled.
 
 ## Changelog
 
